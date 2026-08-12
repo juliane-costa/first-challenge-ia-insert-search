@@ -1,0 +1,35 @@
+---
+description: Requisitos de ingestão do PDF, chunking e armazenamento vetorial
+globs: "**/*ingest*.py,**/ingestion/**"
+alwaysApply: false
+---
+
+# Ingestão do PDF
+
+## Pacotes LangChain
+
+```python
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_community.document_loaders import PyPDFLoader
+from langchain_postgres import PGVector
+# Embeddings: OpenAIEmbeddings ou GoogleGenerativeAIEmbeddings
+```
+
+## Parâmetros obrigatórios de chunking
+
+- **Tamanho do chunk:** 1000 caracteres
+- **Overlap:** 150 caracteres
+- Usar `RecursiveCharacterTextSplitter`
+
+## Fluxo
+
+1. Carregar o PDF com `PyPDFLoader`
+2. Dividir em chunks com os parâmetros acima
+3. Gerar embedding de cada chunk
+4. Persistir vetores no PostgreSQL via `PGVector`
+
+## Boas práticas
+
+- Separar ingestão da consulta (scripts ou módulos distintos)
+- Tornar o caminho do PDF configurável (argumento CLI ou variável de ambiente)
+- Evitar reingerir o mesmo documento sem necessidade

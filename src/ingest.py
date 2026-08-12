@@ -1,12 +1,10 @@
-import os
-from dotenv import load_dotenv
+from config import get_settings
 
-load_dotenv()
-
-PDF_PATH = os.getenv("PDF_PATH")
 
 def ingest_pdf():
-    pass
+    settings = get_settings()
+    # Task 02 will load/split/embed using these shared settings.
+    _ = settings
 
 
 if __name__ == "__main__":

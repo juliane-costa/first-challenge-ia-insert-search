@@ -1,0 +1,39 @@
+---
+description: Objetivo, stack e modelos do desafio de ingestão e busca semântica
+alwaysApply: true
+---
+
+# Desafio: Ingestão e Busca Semântica
+
+## Objetivo
+
+Entregar software que:
+1. **Ingestão** — lê um PDF e persiste embeddings no PostgreSQL com pgVector.
+2. **Busca** — CLI interativo que responde perguntas **somente** com base no conteúdo do PDF.
+
+## Stack obrigatória
+
+- **Linguagem:** Python
+- **Framework:** LangChain
+- **Banco:** PostgreSQL + pgVector via Docker Compose (usar o `docker-compose` do repositório)
+- **Segredos:** API keys em variáveis de ambiente (nunca commitar `.env`)
+
+## Modelos
+
+### OpenAI
+- Embeddings: `text-embedding-3-small`
+- LLM: `gpt-5-nano`
+
+### Gemini (alternativa)
+- Embeddings: `models/embedding-001`
+- LLM sugerido: `gemini-2.5-flash-lite` ou `gemini-3.1-flash-lite-preview`
+
+## Comportamento esperado no CLI
+
+```
+PERGUNTA: Qual o faturamento da Empresa SuperTechIABrazil?
+RESPOSTA: O faturamento foi de 10 milhões de reais.
+
+PERGUNTA: Quantos clientes temos em 2024?
+RESPOSTA: Não tenho informações necessárias para responder sua pergunta.
+```

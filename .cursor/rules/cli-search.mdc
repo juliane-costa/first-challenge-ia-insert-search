@@ -1,0 +1,34 @@
+---
+description: Fluxo da CLI de busca semântica e recuperação de contexto
+globs: "**/*chat*.py,**/*query*.py,**/*search*.py,**/cli/**"
+alwaysApply: false
+---
+
+# Consulta via CLI
+
+## Script interativo
+
+Criar um script Python que simula chat no terminal com loop de perguntas.
+
+## Fluxo ao receber uma pergunta
+
+1. Vetorizar a pergunta do usuário
+2. Buscar os **10 resultados mais relevantes** com `similarity_search_with_score(query, k=10)`
+3. Montar o prompt com os chunks recuperados
+4. Chamar a LLM e exibir a resposta
+
+## Formato de saída
+
+```
+Faça sua pergunta:
+
+PERGUNTA: {pergunta do usuário}
+RESPOSTA: {resposta da LLM}
+```
+
+## Regras de implementação
+
+- Reutilizar a mesma coleção/tabela `PGVector` criada na ingestão
+- Usar os mesmos embeddings da ingestão (mesmo provider e modelo)
+- Concatenar os chunks recuperados como contexto do prompt
+- Tratar saída do usuário para encerrar o loop (ex.: `sair`, `exit`)
