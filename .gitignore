@@ -7,5 +7,6 @@
 
 # env
 .env
-/venv
-__pycache__
+venv/
+.venv/
+__pycache__/

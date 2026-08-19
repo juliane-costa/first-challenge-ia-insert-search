@@ -72,7 +72,11 @@ def get_settings() -> dict:
         llm_model = os.getenv("OPENAI_LLM_MODEL", "gpt-5-nano")
     else:
         _require_env("GOOGLE_API_KEY")
-        embedding_model = os.getenv("GOOGLE_EMBEDDING_MODEL", "models/embedding-001")
+        # Challenge docs mention models/embedding-001; current Gemini API exposes
+        # models/gemini-embedding-001 as the working replacement.
+        embedding_model = os.getenv(
+            "GOOGLE_EMBEDDING_MODEL", "models/gemini-embedding-001"
+        )
         llm_model = os.getenv("GOOGLE_LLM_MODEL", "gemini-2.5-flash-lite")
 
     return {
